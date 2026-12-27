@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NURA+ web</title>
+<meta name="claude:search" content="Launch website in Czech, Slovak and English for NURA+, a range of three canned drinks. A light, minimal, type-led page with volumetric light, floor reflections and fine grain, around one real-time 3D can: swipe or pick a thumbnail and the can flips to another flavour while the giant headline rolls into its colour; click the can to open its details and turn it by hand. Scrolling shows close-ups with callouts, a swipe picker, a six-question quiz that recommends one of the three drinks, a pinned scene where the headline keeps rewriting itself around the can, and a tasting sign-up. Product landing page, drink brand site.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Žízeň si nevybírá. Ty ano. Tři funkční nápoje, tři kombinace chutí.">
+<link rel="preload" href="jost-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css"></head><body>
+<canvas id="svetlo" aria-hidden="true"></canvas>
+<canvas id="scena" aria-hidden="true"></canvas>
+<div id="page">
+<header><a href="#uvod" aria-label="NURA+, na začátek"><svg class="logo" viewBox="118 1706 1363 472" role="img" aria-label="NURA+"><path transform="scale(1 1.1896)" fill-rule="evenodd" d="M118 1440V1807H186V1600L441 1828V1452H372V1666ZM487 1452V1680C487 1765 550 1812 638 1812S788 1765 788 1680V1452H718V1682C718 1730 685 1756 638 1756S556 1730 556 1682V1452ZM830 1452H965C1045 1452 1094 1494 1094 1557C1094 1608 1062 1645 1006 1660L1108 1807H1028L934 1665H900V1807H830ZM900 1507V1612H958C1000 1612 1023 1592 1023 1558C1023 1527 1000 1507 958 1507ZM1298 1434L1115 1807H1193L1298 1588L1403 1807H1481ZM1283.500 1684H1310.500V1714H1345V1742H1310.500V1772H1283.500V1742H1249V1714H1283.500Z"/></svg></a><nav><a href="#prichute">Příchutě</a><a href="#o-nas">O nás</a><a class="btn" href="#ochutnavka">Chci ochutnat</a><span class="lang" role="group" aria-label="Jazyk / Language"><button data-lang="cs" lang="cs" aria-label="Čeština">CZ</button><button data-lang="sk" lang="sk" aria-label="Slovenčina">SK</button><button data-lang="en" lang="en" aria-label="English">EN</button></span></nav></header>
+<main>
+<section id="uvod" class="hero">
+<h1 class="split" aria-label="Žízeň si nevybírá. Ty ano."><span class="row"><span class="l" data-roll>Žízeň si</span><span class="r" data-roll>nevybírá.</span></span><span class="row"><span class="l" data-roll>Ty</span><span class="r" data-roll>ano.</span></span></h1>
+<button class="hit" data-drag aria-label="Otevřít detail plechovky"><img alt="" src="modra-predek.webp"></button>
+<div class="info"><p>Tři plechovky, každá je jiná: s vlákninou, s proteinem a s hořčíkem.</p><button class="btn" data-quiz>Která je pro mě?</button></div>
+<div class="side"><p class="big" data-name>Modrá malina + limetka</p><div class="thumbs" role="group" aria-label="Vyber příchuť"><button data-go="0" aria-label="Broskev + vanilka"><img src="zluta-predek.webp" alt=""></button><button data-go="1" aria-label="Modrá malina + limetka"><img src="modra-predek.webp" alt=""></button><button data-go="2" aria-label="Jahoda + citron"><img src="ruzova-predek.webp" alt=""></button></div></div>
+</section>
+<section class="close" aria-label="Plechovka zblízka"><div class="pin">
+<div class="card c1"><h2>Nejlepší je studená</h2><p>Tady na výběr moc není.</p></div>
+<div class="card c2"><h2 data-name>Modrá malina + limetka</h2><p data-line>Trénink není podmínkou.</p></div>
+<div class="card c3"><h2>Má i druhou stranu</h2><p>Zepředu, co piješ. Zezadu, proč.</p></div>
+</div></section>
+<section id="prichute" class="pick"><div><h2>Tak kterou?</h2><button class="lost" data-quiz>Která je pro mě?</button></div>
+<div class="stage" data-drag><button class="hit" aria-label="Otevřít detail plechovky"><img alt="" src="modra-predek.webp"></button></div>
+<div class="choice" aria-live="polite"><p class="answer" data-pick>Modrou.</p><p class="what" data-what>Modrá malina + limetka, 10 g proteinu, 330 ml</p><p data-line>Trénink není podmínkou.</p><div class="ctl"><button class="arrow" data-step="-1" aria-label="Předchozí příchuť"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button><a class="btn" data-take href="#ochutnavka">Beru modrou</a><button class="btn white" data-detail>Co je uvnitř?</button><button class="arrow" data-step="1" aria-label="Další příchuť"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button></div></div></section>
+<section class="story"><span id="o-nas"></span><div class="pin">
+<p class="big scene" data-scene>Budík v&nbsp;šest. Venku tma.</p>
+<h2 class="split" aria-label="Pondělí si nevybereš. Pití ano. Zpoždění si nevybereš. Příchuť ano. Počasí si nevybereš. Plechovku ano. My se neptáme. Vyber si."><span class="row"><span class="l" data-roll>Pondělí si</span><span class="r" data-roll>nevybereš.</span></span><span class="row"><span class="l" data-roll>Pití</span><span class="r" data-roll>ano.</span></span></h2>
+<button class="hit" data-drag aria-label="Otevřít detail plechovky"><img alt="" src="modra-predek.webp"></button></div></section>
+<section id="ochutnavka" class="fin">
+<h2 class="split one" aria-label="Dáš si taky?"><span class="l" data-roll>Dáš si</span><span class="r" data-roll>taky?</span></h2>
+<button class="hit" data-drag aria-label="Otevřít detail plechovky"><img alt="" src="modra-predek.webp"></button>
+<div class="ask"><p class="big">Chceš vybírat mezi prvními?</p>
+<form id="f" novalidate><label for="email">NURA ještě není v&nbsp;prodeji. Nech nám e-mail a&nbsp;dáme ti vědět, kdy a&nbsp;kde ji poprvé ochutnáš.</label><div class="field"><input id="email" name="email" type="email" autocomplete="email" required placeholder="Tvůj e-mail" aria-describedby="msg"><button class="btn">Ano, chci.</button></div><p id="msg" role="status">Náhled webu. E-mail se zatím nikam neukládá.</p></form></div>
+</section>
+</main>
+</div>
+<div id="detail" role="dialog" aria-modal="true" aria-labelledby="d-name" hidden>
+<div class="grab" data-drag><img alt="" src="modra-predek.webp"></div>
+<div class="panel about"><p data-kind>Protein Water</p><h2 id="d-name" data-name>Modrá malina + limetka</h2><p class="desc" data-desc></p><p class="fact" data-fact>10 g proteinu · 330 ml</p><p class="sign" data-wow>Počkat. Tohle je protein?</p>
+<details><summary>Složení a alergeny</summary><p>Doplníme, jakmile bude schválená etiketa.</p></details><details><summary>Výživové údaje</summary><p>Doplníme, jakmile bude schválená etiketa.</p></details><p class="note">Údaje jsou pracovní, do potvrzení finálních receptur.</p>
+<div class="ctl"><button class="arrow" data-step="-1" aria-label="Předchozí příchuť"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button><button class="btn" id="turn">Otočit plechovku</button><button class="arrow" data-step="1" aria-label="Další příchuť"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button></div></div>
+<div class="panel quiz" id="quiz"></div>
+<button class="arrow x" id="shut" aria-label="Zavřít detail"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+<div id="tip" aria-hidden="true">Co je uvnitř?</div>
+<script src="three.min.js"></script><script src="can.js"></script><script src="lang.js"></script><script src="quiz.js"></script><script src="fx.js"></script><script src="site.js"></script>
+</body></html>
