@@ -27,7 +27,7 @@
       $$('.old', el).forEach(o => o.remove()); if (old) old.className = 'old'; else el.textContent = '';
       el.append(now); if (calm) { old && old.remove(); continue; }
       [...now.children].forEach((s, i) => {
-        const o = { duration: 780, delay: (first ? 250 : 60) + (n + (i * 7 % 4) * .6) * 26, easing: 'cubic-bezier(.76,0,.2,1)', fill: 'both' };
+        const o = { duration: 780, delay: (first ? 250 : 60) + (n + (i * 7 % 4) * .6) * 26, easing: 'cubic-bezier(.76,0,.2,1)', fill: 'backwards' };
         s.animate([{ transform: 'translateY(105%)' }, { transform: 'none' }], o);
         n++;
       });
@@ -130,7 +130,7 @@
   function onScroll() {
     paint(); const q = (scrollY - K.close) / S; [[-.22, .5], [.72, 1.4], [1.62, 2.55]].forEach(([a, z], i) => cards[i].classList.toggle('on', q > a && q < z));
     /* text steps aside while a can flies past it */
-    const fade = (q, v) => { const e = $(q); e.style.opacity = clamp(v); e.style.visibility = v <= 0 ? 'hidden' : ''; }, away = 1 - (scrollY - S * .04) / (S * .2);
+    const fade = (q, v) => { const e = $(q); v = clamp(v); if (e.fade === v) return; e.fade = v; e.style.opacity = v; e.style.visibility = v <= 0 ? 'hidden' : ''; }, away = 1 - (scrollY - S * .04) / (S * .2);
     fade('.info', away); fade('.side', away); fade('.pick > div', (scrollY - K.pick + S * .32) / (S * .22)); fade('.choice', Math.min((scrollY - K.pick + S * .32) / (S * .22), 1 - (scrollY - K.pick - S * .05) / (S * .22))); fade('.story .pin', (scrollY - K.story + S * .3) / (S * .22));
     const p = (scrollY - K.story) / S, s = p > 2.1 ? 3 : p > 1.3 ? 2 : p > .5 ? 1 : 0;
     if (s !== step && !open) { const d = s - step; step = s; cells('.story').forEach((c, i) => c.txt = T.story[s][i]); swapText('[data-scene]', T.scene[s]); go(d); }
@@ -146,10 +146,12 @@
   });
 
   /* ---------- 3D ---------- */
-  let draw = () => {}, live = false, prev = 0, clock = 0, busy = 0;
-  const kick = () => { busy = 1; if (!live) { live = true; prev = performance.now(); requestAnimationFrame(loop); } };
+  let draw = () => {}, live = false, prev = 0, clock = 0, busy = 0, awake = 0, odd = false; const phone = Math.min(innerWidth, innerHeight) < 600;
+  const kick = () => { busy = 1; awake = 1.4; if (!live) { live = true; prev = performance.now(); requestAnimationFrame(loop); } };
   function loop(now) {
-    const gone = (now - prev) / 1000, dt = Math.min(.05, gone); prev = now; clock += dt; draw(dt, gone < .5 ? gone : 0);
+    /* on a phone, a can that only levitates gets every other frame: same look, half the battery */
+    if (phone && awake <= 0 && !flip && (odd = !odd) && now - prev < 24) { requestAnimationFrame(loop); return; }
+    const gone = (now - prev) / 1000, dt = Math.min(.05, gone); prev = now; clock += dt; const full = awake > 0 || flip; awake -= dt; draw(dt, full ? gone : 0);
     if (calm && !busy) { live = false; return; } if (calm) busy = 0; requestAnimationFrame(loop);
   }
   /* Poses are in screen pixels: centre x/y, r = can radius, then rotation; sh = floor shadow. */
@@ -168,20 +170,26 @@
   const blend = (a, b, k) => { const o = {}; for (const i in a) o[i] = mix(a[i], b[i], k); return o; };
   function poseAt(s) { const q = K.keys; let i = 0; while (i < q.length - 2 && s > q[i + 1][0]) i++; return blend(q[i][1], q[i + 1][1], smooth((s - q[i][0]) / (q[i + 1][0] - q[i][0]))); }
 
+  /* how often the browser lets us draw when there is nothing to draw: 60 a second, or 30 in low power mode */
+  const pace = () => new Promise(done => { const t = [], f = now => { t.push(now); if (t.length < 9) return requestAnimationFrame(f); done(t.slice(1).map((v, i) => v - t[i]).sort((a, b) => a - b)[3] / 1000); }; requestAnimationFrame(f); setTimeout(() => done(1 / 60), 700); });
   async function start() {
-    try { await Promise.all([450, 500, 600, 650].map(w => document.fonts.load(w + ' 20px Jost', 'aáěřůŽ'))); } catch (e) {}
-    const small = Math.min(innerWidth, innerHeight) < 600, r = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, powerPreference: 'high-performance' });
+    const beat = pace(); try { await Promise.all([450, 500, 600, 650].map(w => document.fonts.load(w + ' 20px Jost', 'aáěřůŽ'))); } catch (e) {}
+    const small = Math.min(innerWidth, innerHeight) < 600, r = new THREE.WebGLRenderer({ canvas: cv, antialias: false, alpha: true, powerPreference: 'high-performance' });
         const scene = new THREE.Scene(), D = 18, cam = new THREE.PerspectiveCamera(26, 1, 1, 60); cam.position.z = D; scene.environment = NURA.studio(r);
     const key = new THREE.DirectionalLight('#ffffff', 2.1); key.position.set(-9, 6, 10); scene.add(key);
     const cans = NURA.CANS.map(c => {
       const o = new THREE.Group(), tilt = new THREE.Group(), model = NURA.makeCan(c, r, small ? 2048 : 4096), mats = [];
-      model.traverse(n => n.material && !mats.includes(n.material) && mats.push(n.material)); tilt.add(model); o.add(tilt); scene.add(o); return { o, tilt, model, mats };
+      model.traverse(n => n.material && !mats.includes(n.material) && mats.push(n.material)); mats.forEach(m => m.transparent = true) /* always, switching it recompiles the shader mid-flip */; tilt.add(model); o.add(tilt); scene.add(o); return { o, tilt, model, mats };
     });
-    fx = FX.create(r, scene, cam, cans, $('#svetlo')); ground = ''; if (!fx.ok) $('#svetlo').remove();
+    fx = FX.create(r, scene, cam, cans, $('#svetlo'), small, await beat); ground = ''; if (!fx.ok) $('#svetlo').remove();
     const shown = [0, 0, 0];
     cansNow = cans;
-    let had = '';
-    const resize = () => { fit(); measure(); const d = Math.min(devicePixelRatio || 1, 2), now = [W, H, d].join(); if (now !== had) { had = now; fx.resize(W, H, d); cam.aspect = W / H; cam.updateProjectionMatrix(); } onScroll(); };
+    let had = '', lockW = 0, lockH = 0, seen = '';
+    const resize = () => {
+      /* phone browser bars change the height while you scroll: keep the canvases at the tallest size instead of rebuilding them */
+      if (small) { const w = root.clientWidth, layers = [cv, $('#svetlo')].filter(Boolean); if (w !== lockW) { lockW = w; lockH = 0; layers.forEach(e => e.style.removeProperty('height')); } const h = Math.max(lockH, cv.clientHeight, innerHeight); if (h !== lockH) { lockH = h; layers.forEach(e => e.style.setProperty('height', h + 'px', 'important')); }
+        const sig = [w, h, $('.pin').clientHeight, page.offsetHeight].join(); if (sig === seen) return; seen = sig; }
+      fit(); measure(); const d = Math.min(devicePixelRatio || 1, 2), now = [W, H, d].join(); if (now !== had) { had = now; fx.resize(W, H, d); cam.aspect = W / H; cam.updateProjectionMatrix(); } onScroll(); };
 
     draw = (dt, raw) => {
       const j = dt >= 1 || calm, e = v => j ? 1 : 1 - Math.exp(-dt * v), U = H / (2 * D * Math.tan(13 * Math.PI / 180));
@@ -204,12 +212,12 @@
         const face = Math.atan2(-X, D) * .9, par = mid * (1 - det * .5);
         c.tilt.rotation.set(p.rx + my * .025 * par + fa, 0, p.rz + (k ? off * -.16 * k : 0) - mx * .018 * par + Math.sin(fa / 2) * .22 * (flip ? flip.d : 0));
         c.model.rotation.y = p.ry + face + off * .8 * k + (turn + spin + live0) * (Math.abs(off) < .5 ? 1 : 0) /* no idle or pointer spin: the print would slide under the still highlights */ + (1 - land) * -5;
-        c.mats.forEach(m => { const t = show < .99; if (m.transparent !== t) { m.transparent = t; m.needsUpdate = true; } m.opacity = show; });
+        c.mats.forEach(m => m.opacity = show); c.model.renderOrder = show < .99 ? 1 : 0; /* fading cans after the solid one */
       });
       since += dt; fx.burst(calm ? 9 : since);
       fx.render({ t: calm ? 0 : clock, dt: j ? 1 : dt, raw, U, sh: p.sh * land, fade: mix(W <= 760 ? .4 : 2.3, W <= 760 ? .6 : 1.05, k), vis: shown, main: mod(Math.round(slot)), dust: mix(.45, 1, p.sh) * (1 - det * .65), back: true });
     };
-    resize(); addEventListener('resize', resize); new ResizeObserver(resize).observe(page);
+    resize(); fx.warm(); addEventListener('resize', resize); new ResizeObserver(resize).observe(page);
     window.nura = { step: dt => { clock += dt; draw(dt); } };
     kick();
   }
