@@ -1,7 +1,7 @@
 /* All copy, in three languages. hero / story / fin / done are the giant lines: [left, right] or [left, right, left, right] around the can. */
 const LANG = {
   cs: {
-    nav: ['Příchutě', 'O nás', 'Chci ochutnat'],
+    nav: ['Příchutě', 'O nás', 'E-shop'],
     hero: ['Žízeň si', 'nevybírá.', 'Ty', 'ano.'],
     sub: 'Tři plechovky, každá je jiná: s\u00a0vlákninou, s\u00a0proteinem a\u00a0s\u00a0hořčíkem.',
     cold: ['Nejlepší je studená', 'Tady na výběr moc není.'], back: ['Má i druhou stranu', 'Zepředu, co piješ. Zezadu, proč.'],
@@ -9,7 +9,7 @@ const LANG = {
     scene: ['Budík v\u00a0šest. Venku tma.', 'Nástupiště 2. Vlak měl jet před hodinou.', 'Týden u moře. Od úterý prší.', 'Někdo vybírá podle chuti. Někdo podle složení. Někdo podle toho, co mu dneska ladí k\u00a0outfitu.'],
     story: [['Pondělí si', 'nevybereš.', 'Pití', 'ano.'], ['Zpoždění si', 'nevybereš.', 'Příchuť', 'ano.'], ['Počasí si', 'nevybereš.', 'Plechovku', 'ano.'], ['My se', 'neptáme.', 'Vyber', 'si.']],
     fin: ['Dáš si', 'taky?'], done: ['Dobrá', 'volba.'],
-    first: 'Chceš vybírat mezi prvními?', form: 'NURA ještě není v\u00a0prodeji. Nech nám e-mail a\u00a0dáme ti vědět, kdy a\u00a0kde ji poprvé ochutnáš.', mail: 'Tvůj e-mail', yes: 'Ano, chci.',
+    first: 'Kde koupím NURA+?', where: 'Nejdřív v\u00a0e-shopu. Další místa budeme postupně přidávat na mapu.', whereOpen: 'V\u00a0e-shopu. Další místa postupně přidáváme na mapu.', shop: 'Do e-shopu', map: 'Ukázat na mapě', form: 'E-shop otevíráme brzy. Nech nám e-mail a\u00a0pošleme ti odkaz.', mail: 'Tvůj e-mail', yes: 'Ano, chci.',
     preview: 'Náhled webu. E-mail se zatím nikam neukládá.', ok: 'Ozveme se.', okPreview: 'Ozveme se. (Náhled: e-mail se zatím neuložil.)', bad: 'Tomuhle e-mailu něco chybí. Mrkneš na něj?', fail: 'E-mail se neuložil. Zkus to prosím ještě jednou.',
     acc: ['Složení a alergeny', 'Výživové údaje', 'Doplníme, jakmile bude schválená etiketa.'], note: 'Údaje jsou pracovní, do potvrzení finálních receptur.', turn: 'Otočit plechovku',
     aria: { open: 'Otevřít detail plechovky', prev: 'Předchozí příchuť', next: 'Další příchuť', shut: 'Zavřít detail', pick: 'Vyber příchuť' },
@@ -19,7 +19,7 @@ const LANG = {
       { name: 'Jahoda + citron', pick: 'Růžovou.', take: 'Beru růžovou', line: 'Jahoda by to vzala nasladko. Citron má jiný názor.', desc: 'Voda s hořčíkem a vitamínem B6. Jahoda by to vzala nasladko. Citron má jiný názor.', fact: 'Hořčík + B6 · 330 ml', wow: 'Počkat. Citron si prosadil svou?' }]
   },
   sk: {
-    nav: ['Príchute', 'O nás', 'Chcem ochutnať'],
+    nav: ['Príchute', 'O nás', 'E-shop'],
     hero: ['Smäd si', 'nevyberá.', 'Ty', 'áno.'],
     sub: 'Tri plechovky, každá je iná: s\u00a0vlákninou, s\u00a0proteínom a\u00a0s\u00a0horčíkom.',
     cold: ['Najlepšia je studená', 'Tu na výber veľmi nie je.'], back: ['Má aj druhú stranu', 'Vpredu, čo piješ. Vzadu, prečo.'],
@@ -27,7 +27,7 @@ const LANG = {
     scene: ['Budík o\u00a0šiestej. Vonku tma.', 'Nástupište 2. Vlak mal ísť pred hodinou.', 'Týždeň pri mori. Od utorka prší.', 'Niekto vyberá podľa chuti. Niekto podľa zloženia. Niekto podľa toho, čo mu dnes ladí k\u00a0outfitu.'],
     story: [['Pondelok si', 'nevyberieš.', 'Pitie', 'áno.'], ['Meškanie si', 'nevyberieš.', 'Príchuť', 'áno.'], ['Počasie si', 'nevyberieš.', 'Plechovku', 'áno.'], ['My sa', 'nepýtame.', 'Vyber', 'si.']],
     fin: ['Dáš si', 'aj ty?'], done: ['Dobrá', 'voľba.'],
-    first: 'Chceš vyberať medzi prvými?', form: 'NURA ešte nie je v\u00a0predaji. Nechaj nám e-mail a\u00a0dáme ti vedieť, kedy a\u00a0kde ju prvýkrát ochutnáš.', mail: 'Tvoj e-mail', yes: 'Áno, chcem.',
+    first: 'Kde kúpim NURA+?', where: 'Najprv v\u00a0e-shope. Ďalšie miesta budeme postupne pridávať na mapu.', whereOpen: 'V\u00a0e-shope. Ďalšie miesta postupne pridávame na mapu.', shop: 'Do e-shopu', map: 'Ukázať na mape', form: 'E-shop otvárame čoskoro. Nechaj nám e-mail a\u00a0pošleme ti odkaz.', mail: 'Tvoj e-mail', yes: 'Áno, chcem.',
     preview: 'Náhľad webu. E-mail sa zatiaľ nikam neukladá.', ok: 'Ozveme sa.', okPreview: 'Ozveme sa. (Náhľad: e-mail sa zatiaľ neuložil.)', bad: 'Tomuto e-mailu niečo chýba. Mrkneš naň?', fail: 'E-mail sa neuložil. Skús to, prosím, ešte raz.',
     acc: ['Zloženie a alergény', 'Výživové údaje', 'Doplníme, keď bude schválená etiketa.'], note: 'Údaje sú pracovné, do potvrdenia finálnych receptúr.', turn: 'Otočiť plechovku',
     aria: { open: 'Otvoriť detail plechovky', prev: 'Predchádzajúca príchuť', next: 'Ďalšia príchuť', shut: 'Zavrieť detail', pick: 'Vyber príchuť' },
@@ -41,7 +41,7 @@ const LANG = {
       ruzova: { flavour: 'jahoda a citrón', scene: ['Hotel pri mori.', 'Okno do dvora.'], no: ['Výhľad', 'si nevyberieš.'], yes: 'Plechovku áno.', line: ['Jahoda by to zobrala nasladko.', 'Citrón má iný názor.'] } }
   },
   en: {
-    nav: ['Flavours', 'About', 'I want a taste'],
+    nav: ['Flavours', 'About', 'Shop'],
     hero: ['Thirst isn’t', 'picky.', 'You', 'are.'],
     sub: 'Three cans, each one different: with fibre, with protein and with magnesium.',
     cold: ['Best served cold', 'No choice there, sorry.'], back: ['There’s a flip side', 'Front: what you’re drinking. Back: why.'],
@@ -49,7 +49,7 @@ const LANG = {
     scene: ['Alarm at six. Still dark out.', 'Platform 2. The train was due an hour ago.', 'A week by the sea. Raining since Tuesday.', 'Some choose by taste. Some by what’s inside. Some by what goes with today’s outfit.'],
     story: [['Can’t pick', 'Mondays.', 'Can pick', 'a drink.'], ['Can’t pick', 'the delay.', 'Can pick', 'the flavour.'], ['Can’t pick', 'the weather.', 'Can pick', 'the can.'], ['We don’t', 'ask.', 'You', 'pick.']],
     fin: ['Want', 'one?'], done: ['Good', 'choice.'],
-    first: 'Want to be first to pick?', form: 'NURA isn’t in shops yet. Leave your e-mail and we’ll tell you when and where you can taste it.', mail: 'Your e-mail', yes: 'Yes, please.',
+    first: 'Where can I buy NURA+?', where: 'Online first. We’ll keep adding more places to the map.', whereOpen: 'Online. We keep adding more places to the map.', shop: 'Go to the shop', map: 'Show on the map', form: 'Our online shop opens soon. Leave your e-mail and we’ll send you the link.', mail: 'Your e-mail', yes: 'Yes, please.',
     preview: 'Site preview. E-mails aren’t saved yet.', ok: 'We’ll be in touch.', okPreview: 'We’ll be in touch. (Preview: this e-mail wasn’t saved.)', bad: 'Something’s missing in that e-mail. Take another look?', fail: 'Your e-mail wasn’t saved. Please try again.',
     acc: ['Ingredients and allergens', 'Nutrition', 'Coming as soon as the label is approved.'], note: 'Working figures, until the final recipes are confirmed.', turn: 'Turn the can',
     aria: { open: 'Open can details', prev: 'Previous flavour', next: 'Next flavour', shut: 'Close details', pick: 'Pick a flavour' },

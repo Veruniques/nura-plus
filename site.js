@@ -1,6 +1,8 @@
 {
   /* Before launch, set the address that stores sign-ups (it gets a POST with {email}) and the preview note goes away. */
   const SIGNUP_URL = '';
+  /* E-shop address: every buying button then leads there and the sign-up form goes away. Map address: shows the map link. */
+  const ESHOP_URL = '', MAP_URL = '';
 
   /* colours per can; the words are in lang.js */
   const F = [
@@ -98,7 +100,7 @@
       const max = Math.max(...s), bars = el('div', 'bars'); bars.append(el('p', '', Q.points));
       F.map((f, i) => i).sort((a, b) => (b === w) - (a === w) || s[b] - s[a]).forEach(i => { const r = el('div', i === w ? 'win' : ''), t = el('span'), k = el('i'); k.style.width = s[i] / max * 100 + '%'; t.append(k); r.append(el('b', '', F[i].kind), t, el('em', '', s[i])); bars.append(r); });
       const ctl = el('div', 'ctl'), take = el('button', 'btn', F[w].take), inside = el('button', 'btn white', T.inside);
-      take.onclick = () => { shut(); $('#ochutnavka').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); }; inside.onclick = () => { box.dataset.mode = 'can'; box.setAttribute('aria-labelledby', 'd-name'); $('#shut').focus({ preventScroll: true }); };
+      take.onclick = () => { shut(); if (ESHOP_URL) return location.assign(ESHOP_URL); $('#eshop').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); }; inside.onclick = () => { box.dataset.mode = 'can'; box.setAttribute('aria-labelledby', 'd-name'); $('#shut').focus({ preventScroll: true }); };
       ctl.append(take, inside); quiz.replaceChildren(el('p', '', F[w].name + ', ' + F[w].fact.replace(' · ', ', ')), title, el('p', 'desc', why.map(r => r[1]).join(' ')), bars, ctl, link(Q.again, () => { ans = []; ask(); $('#q-title').focus({ preventScroll: true }); }), el('p', 'tiny', Q.note));
     }
     quiz.scrollTop = 0; if (!calm) [...quiz.children].forEach((e, i) => e.className !== 'steps' && e.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 420, delay: i * 35, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' }));
@@ -137,6 +139,8 @@
     kick();
   }
 
+  if (ESHOP_URL) { $$('[data-shop], #shop').forEach(a => a.href = ESHOP_URL); $('#shop').hidden = false; $('#f').hidden = true; }
+  if (MAP_URL) { $('[data-map]').href = MAP_URL; $('[data-map]').hidden = false; }
   const f = $('#f'), m = $('#msg'), inp = $('#email'); if (SIGNUP_URL) m.textContent = '';
   f.addEventListener('submit', async e => {
     e.preventDefault(); inp.removeAttribute('aria-invalid');
@@ -238,7 +242,7 @@
     const set = (q, v) => $$(q).forEach(e => e.textContent = v), aria = (q, v) => $$(q).forEach(e => e.setAttribute('aria-label', v));
     set('header nav a:nth-child(1)', T.nav[0]); set('header nav a:nth-child(2)', T.nav[1]); set('header nav .btn', T.nav[2]);
     set('.info p', T.sub); set('[data-quiz]', T.quiz.open); set('.c1 h2', T.cold[0]); set('.c1 p', T.cold[1]); set('.c3 h2', T.back[0]); set('.c3 p', T.back[1]);
-    set('.pick h2', T.which); set('[data-detail]', T.inside); set('#tip', T.inside); set('.ask > .big', T.first); set('form label', T.form); set('.field .btn', T.yes); $('#email').placeholder = T.mail;
+    set('.pick h2', T.which); set('[data-detail]', T.inside); set('#tip', T.inside); set('.where .big', T.first); set('[data-where]', ESHOP_URL ? T.whereOpen : T.where); set('#shop', T.shop); set('[data-map]', T.map); set('form label', T.form); set('.field .btn', T.yes); $('#email').placeholder = T.mail;
     set('#msg', sent ? (SIGNUP_URL ? T.ok : T.okPreview) : SIGNUP_URL ? '' : T.preview); set('#turn', T.turn); set('.panel .note', T.note);
     $$('.panel summary').forEach((e, i) => e.textContent = T.acc[i]); set('.panel details p', T.acc[2]); set('[data-scene]', T.scene[step]);
     aria('.hit', T.aria.open); aria('[data-step="-1"]', T.aria.prev); aria('[data-step="1"]', T.aria.next); aria('#shut', T.aria.shut); aria('.thumbs', T.aria.pick); $$('[data-go]').forEach((b, i) => b.setAttribute('aria-label', T.f[i].name));
